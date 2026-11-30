@@ -48,6 +48,7 @@ def build_index(records, key):
     # Written by Dominic Dionne
     index = {}
     duplicates = []
+    seen_duplicates = set()  # O(1) membership check; the list keeps the order found
 
     # Check each record's key and assign to index or duplicates
     for record in records:
@@ -56,7 +57,8 @@ def build_index(records, key):
         # Check if key already exists in index
         if key_value in index:
             # Check if key already exists in duplicates
-            if key_value not in duplicates:
+            if key_value not in seen_duplicates:
+                seen_duplicates.add(key_value)
                 duplicates.append(key_value)
 
         # Add new key to index
