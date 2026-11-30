@@ -1,36 +1,26 @@
 # BloodLink
 
-Regional blood-unit sharing planner
+**Regional blood-unit sharing planner**: a Streamlit app that helps hospitals move blood units to where they're needed before they expire.
 
-CPSC 335 Algorithm Engineering - Final Project (pairs). All data is simulated for learning.
+**Live app:** https://bloodlink-ht69tsayfakg5lohf8vhjq.streamlit.app/
 
-## Quick start
-```
-pip install -r requirements.txt
-streamlit run app.py          # the app opens in your browser
-python check_project.py       # which parts of core.py pass
-python main.py --demo         # every part, printed in the terminal
-```
-On Mac use `pip3` / `python3`. If `streamlit` is "not found", use `python -m streamlit run app.py`.
+![BloodLink app screenshot](docs/app_screenshot_1.png)
 
-## What you write
-Only **core.py** (the 8 algorithm parts). Every tab of the app shows "Not implemented yet"
-until the function it needs works.
+## The problem
+Blood units expire within days. A regional blood center needs to decide which units ship first, what goes into a courier's cooler, what happens when a courier link fails, and the shortest delivery loop. We answers these with algorithms in `core.py`.
 
-| File | What it is | Edit it? |
-|---|---|---|
-| core.py | The algorithm engine, Parts 1-8 | **Yes, this is your work** |
-| app.py | Streamlit app, one tab per part | Optional (improve the look) |
-| theme.py | This project's words, priority rule and data mapping | No |
-| glue.py | Small helpers that connect the data to core.py | No |
-| main.py | Terminal demo | No |
-| check_project.py, tests/ | Self-check and public tests | No |
-| data/ | Simulated data | No |
-| REPORT_TEMPLATE.md | Your report outline | Fill in, export as PDF |
+## What the app does
+| Tab | Question | Algorithm | Time |
+|---|---|---|---|
+| 1 · Records & lookup | Find a unit by barcode; drop duplicate records | Hash table index | O(n) |
+| 2 · Sort & search | Which units expire in at least *h* hours? | Merge sort + binary search | O(n log n), O(log n) |
+| 3 · Priority queue | Which unit ships next? (soonest expiry, then O-negative, then patients helped) | Binary min-heap | O(log n) |
+| 4–5 · Greedy vs DP | Pack one courier cooler to help the most patients | TODO | TODO |
+| 6 · Routes & network | Fastest courier routes, cheapest link network, who's cut off when a link fails | TODO | TODO |
+| 7 · Text scan | Flag labels that carry recalled lot numbers | KMP | O(n + m) |
+| 8 · Route optimizer | Shortest courier loop through the chosen hospitals (TSP, NP-hard) | Brute force vs nearest-neighbor heuristic | O(n!) vs ~ O(n²) |
+| Speed report | Does the measured time match the Big-O? | Doubling test | TODO |
 
-## Suggested split
-- Student A: Parts 1, 2, 3, 7  (data and text)
-- Student B: Parts 4, 5, 6     (decisions and routes)
-- Together: Part 8, the report, deployment and the presentation
-
-Write Part 2 (merge_sort) and Part 3 (MinHeap) early: other parts use them.
+## Team
+- **Dominic Dionne**: hash index, merge sort and binary search, min-heap, KMP text scan, TSP route optimizer (Parts 1, 2, 3, 7, 8)
+- **Bonnie Yang**: greedy, dynamic programming, graph algorithms (Parts 4, 5, 6)
