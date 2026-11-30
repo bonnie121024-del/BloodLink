@@ -7,7 +7,7 @@
 ![BloodLink app screenshot](docs/app_screenshot_1.png)
 
 ## The problem
-Blood units expire within days. A regional blood center needs to decide which units ship first, what goes into a courier's cooler, what happens when a courier link fails, and the shortest delivery loop. We answers these with algorithms in `core.py`.
+Blood units expire within days. A regional blood center needs to decide which units ship first, what goes into a courier's cooler, what happens when a courier link fails, and the shortest delivery loop. We answer these with algorithms in `core.py`.
 
 ## What the app does
 | Tab | Question | Algorithm | Time |
