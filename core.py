@@ -45,7 +45,25 @@ def build_index(records, key):
     Example: records with ids A, B, A  ->  ({"A": ..., "B": ...}, ["A"])
     Target: expected O(n) time.
     """
-    raise NotImplementedError("Part 1: build_index")
+    # Written by Dominic Dionne
+    index = {}
+    duplicates = []
+
+    # Check each record's key and assign to index or duplicates
+    for record in records:
+        key_value = record[key]
+
+        # Check if key already exists in index
+        if key_value in index:
+            # Check if key already exists in duplicates
+            if key_value not in duplicates:
+                duplicates.append(key_value)
+
+        # Add new key to index
+        else:
+            index[key_value] = record
+
+    return index, duplicates
 
 
 # =====================================================================
@@ -61,7 +79,46 @@ def merge_sort(items, key=lambda x: x):
               (when the keys are equal, take from the LEFT half -> stable)
     Target: O(n log n).
     """
-    raise NotImplementedError("Part 2: merge_sort")
+    # Written by Dominic Dionne
+
+    # If the list has 0 or 1 items, it is already sorted
+    if len(items) <= 1:
+        # Return a NEW list
+        return items.copy()
+
+    # Split the list in half
+    mid = len(items) // 2
+    left_half = items[:mid]
+    right_half = items[mid:]
+
+    # Recursively sort each half
+    sorted_left = merge_sort(left_half, key)
+    sorted_right = merge_sort(right_half, key)
+
+    # Merge the sorted halves
+    merged = []
+    left_index = 0
+    right_index = 0
+    for _ in range(len(items)):
+        # If the left half is exhausted, take from the right half
+        if left_index >= len(sorted_left):
+            merged.append(sorted_right[right_index])
+            right_index += 1
+
+        # If the right half is exhausted, take from the left half
+        elif right_index >= len(sorted_right):
+            merged.append(sorted_left[left_index])
+            left_index += 1
+
+        # Compare the keys of the front items of both halves
+        elif key(sorted_left[left_index]) <= key(sorted_right[right_index]):
+            merged.append(sorted_left[left_index])
+            left_index += 1
+        else:
+            merged.append(sorted_right[right_index])
+            right_index += 1
+
+    return merged
 
 
 def lower_bound(sorted_items, target, key=lambda x: x):
@@ -73,7 +130,18 @@ def lower_bound(sorted_items, target, key=lambda x: x):
     Example: [1, 3, 3, 5, 9] with target 3 -> 1,  target 4 -> 3,  target 10 -> 5
     Target: O(log n).  Keep two pointers lo, hi and halve the range each step.
     """
-    raise NotImplementedError("Part 2: lower_bound")
+    # Written by Dominic Dionne
+    lo = 0
+    hi = len(sorted_items)
+
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if key(sorted_items[mid]) < target:
+            lo = mid + 1
+        else:
+            hi = mid
+
+    return lo
 
 
 # =====================================================================
@@ -98,18 +166,75 @@ class MinHeap:
 
     def push(self, priority, item):
         """Add an item. Append at the end, then 'bubble up'. O(log n)."""
-        raise NotImplementedError("Part 3: MinHeap.push")
+        # Written by Dominic Dionne
+
+        # Add the new item with its priority and counter
+        self._a.append((priority, self._count, item))
+        self._count += 1
+
+        # Bubble up the new item to maintain the heap property
+        while len(self._a) > 1:
+            index = len(self._a) - 1
+            parent_index = (index - 1) // 2
+
+            # If the new item has a smaller priority than its parent, swap them
+            if self._a[index] < self._a[parent_index]:
+                self._a[index], self._a[parent_index] = self._a[parent_index], self._a[index]
+            else:
+                break
 
     def peek(self):
         """Return (priority, item) with the smallest priority without removing it.
         Raise IndexError if the heap is empty. O(1)."""
-        raise NotImplementedError("Part 3: MinHeap.peek")
+        # Written by Dominic Dionne
+
+        if not self._a:
+            raise IndexError("peek from an empty heap")
+        
+        priority, _, item = self._a[0]
+
+        return priority, item
 
     def pop(self):
         """Remove and return (priority, item) with the smallest priority.
         Move the last entry to the top, then 'bubble down'.
         Raise IndexError if the heap is empty. O(log n)."""
-        raise NotImplementedError("Part 3: MinHeap.pop")
+        # Written by Dominic Dionne
+
+        if not self._a:
+            raise IndexError("pop from an empty heap")
+        
+        # Swap the first and last elements
+        self._a[0], self._a[-1] = self._a[-1], self._a[0]
+
+        # Remove the last element (which is now the smallest)
+        priority, _, item = self._a.pop()
+
+        # Bubble down the new first element
+        if self._a:
+            while True:
+                index = 0
+                left_child_index = 2 * index + 1
+                right_child_index = 2 * index + 2
+                smallest_index = index
+
+                # Check if the left child exists and is smaller than the current smallest
+                if left_child_index < len(self._a) and self._a[left_child_index] < self._a[smallest_index]:
+                    smallest_index = left_child_index
+
+                # Check if the right child exists and is smaller than the current smallest
+                if right_child_index < len(self._a) and self._a[right_child_index] < self._a[smallest_index]:
+                    smallest_index = right_child_index
+
+                # If the smallest is still the current index, we're done
+                if smallest_index == index:
+                    break
+
+                # Swap the current index with the smallest child
+                self._a[index], self._a[smallest_index] = self._a[smallest_index], self._a[index]
+                index = smallest_index
+
+        return priority, item
 
 
 # =====================================================================
@@ -214,7 +339,40 @@ def kmp_search(text, pattern):
     2) scan the text once, never moving backwards in the text
     Target: O(n + m).  Do not use str.find, str.index, `in` on strings, or re.
     """
-    raise NotImplementedError("Part 7: kmp_search")
+    # Written by Dominic Dionne
+    if not pattern:
+        return []
+
+    # Step 1: Build the failure table
+    m = len(pattern)
+    fail = [0] * m
+    j = 0  # length of the previous longest prefix suffix
+
+    for i in range(1, m):
+        while j > 0 and pattern[i] != pattern[j]:
+            j = fail[j - 1]
+
+        if pattern[i] == pattern[j]:
+            j += 1
+            fail[i] = j
+
+    # Step 2: Scan the text
+    n = len(text)
+    j = 0  # index for pattern
+    occurrences = []
+
+    for i in range(n):
+        while j > 0 and text[i] != pattern[j]:
+            j = fail[j - 1]
+
+        if text[i] == pattern[j]:
+            j += 1
+
+        if j == m:
+            occurrences.append(i - m + 1)
+            j = fail[j - 1]
+
+    return occurrences
 
 
 # =====================================================================
