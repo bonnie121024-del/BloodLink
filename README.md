@@ -15,8 +15,8 @@ Blood units expire within days. A regional blood center needs to decide which un
 | 1 · Records & lookup | Find a unit by barcode; drop duplicate records | Hash table index | O(n) |
 | 2 · Sort & search | Which units expire in at least *h* hours? | Merge sort + binary search | O(n log n), O(log n) |
 | 3 · Priority queue | Which unit ships next? (soonest expiry, then O-negative, then patients helped) | Binary min-heap | O(log n) |
-| 4–5 · Greedy vs DP | Pack one courier cooler to help the most patients | TODO | TODO |
-| 6 · Routes & network | Fastest courier routes, cheapest link network, who's cut off when a link fails | TODO | TODO |
+| 4–5 · Greedy vs DP | Pack one courier cooler to help the most patients | Greedy by ratio vs 0/1 knapsack DP | O(n log n), O(n·C) |
+| 6 · Routes & network | Fastest courier routes, cheapest link network, who's cut off when a link fails | Dijkstra, Kruskal MST, BFS | O((V+E) log V), O(E log E), O(V+E) |
 | 7 · Text scan | Flag labels that carry recalled lot numbers | KMP | O(n + m) |
 | 8 · Route optimizer | Shortest courier loop through the chosen hospitals (TSP, NP-hard) | Brute force vs nearest-neighbor heuristic | O(n!) vs ~ O(n²) |
 | Speed report | Does the measured time match the Big-O? | Doubling test | - |
