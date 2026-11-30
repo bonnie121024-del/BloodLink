@@ -3,7 +3,7 @@
 ## 1. Team and project
 - Project option: **BloodLink**
 - Student A (Parts 1, 2, 3, 7): Dominic Dionne
-- Student B (Parts 4, 5, 6): Bonnie Yand
+- Student B (Parts 4, 5, 6): Bonnie Yang
 - Why we chose this project: We chose this project because the medical field seemed like the most interesting to contribute to. Any work done to help save lives is important.
 
 ## 2. Links
@@ -83,5 +83,5 @@ Measured with `tour_brute_force` and `tour_heuristic` using straightline distanc
 2. **Each decision is solved separately.** The cooler is packed for one courier using a single value (patients helped), and the route is planned separately. A real dispatcher would weigh blood-type compatibility, demand at each hospital and multiple couriers together. Also, brute-force routing only works up to about 9 stops, so larger routes depend on the heuristic, which is not guaranteed to be optimal.
 
 ## 9. Contributions
-- **Dominic Dionne (Student A):** Implemented Parts 1, 2, 3, 7 and 8: the hash index, merge sort and lower-bound binary search, the min-heap with a counter for FIFO tie-breaking, KMP string search, and the brute-force and nearest-neighbor. Deployed the app to Streamlit Community Cloud and wrote the README.
-- **Partner (Student B):** **TODO**
+- **Dominic Dionne:** Implemented Parts 1, 2, 3, 7 and 8: the hash index, merge sort and lower-bound binary search, the min-heap with a counter for FIFO tie-breaking, KMP string search, and the brute-force and nearest-neighbor. Deployed the app to Streamlit Community Cloud and wrote the README.
+- **Bonnie Yang:** **TODO**

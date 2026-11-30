@@ -19,7 +19,7 @@ Blood units expire within days. A regional blood center needs to decide which un
 | 6 · Routes & network | Fastest courier routes, cheapest link network, who's cut off when a link fails | TODO | TODO |
 | 7 · Text scan | Flag labels that carry recalled lot numbers | KMP | O(n + m) |
 | 8 · Route optimizer | Shortest courier loop through the chosen hospitals (TSP, NP-hard) | Brute force vs nearest-neighbor heuristic | O(n!) vs ~ O(n²) |
-| Speed report | Does the measured time match the Big-O? | Doubling test | TODO |
+| Speed report | Does the measured time match the Big-O? | Doubling test | - |
 
 ## Team
 - **Dominic Dionne**: hash index, merge sort and binary search, min-heap, KMP text scan, TSP route optimizer (Parts 1, 2, 3, 7, 8)
