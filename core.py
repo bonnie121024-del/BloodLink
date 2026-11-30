@@ -172,14 +172,16 @@ class MinHeap:
         self._a.append((priority, self._count, item))
         self._count += 1
 
+        index = len(self._a) - 1
+
         # Bubble up the new item to maintain the heap property
-        while len(self._a) > 1:
-            index = len(self._a) - 1
+        while index > 0:
             parent_index = (index - 1) // 2
 
             # If the new item has a smaller priority than its parent, swap them
             if self._a[index] < self._a[parent_index]:
                 self._a[index], self._a[parent_index] = self._a[parent_index], self._a[index]
+                index = parent_index
             else:
                 break
 
@@ -212,8 +214,8 @@ class MinHeap:
 
         # Bubble down the new first element
         if self._a:
+            index = 0
             while True:
-                index = 0
                 left_child_index = 2 * index + 1
                 right_child_index = 2 * index + 2
                 smallest_index = index
@@ -340,36 +342,47 @@ def kmp_search(text, pattern):
     Target: O(n + m).  Do not use str.find, str.index, `in` on strings, or re.
     """
     # Written by Dominic Dionne
+
+    # An empty pattern has no matches
     if not pattern:
         return []
 
     # Step 1: Build the failure table
     m = len(pattern)
     fail = [0] * m
-    j = 0  # length of the previous longest prefix suffix
+    j = 0  # length of the longest prefix that is also a suffix so far
 
+    # Compare the pattern against itself, starting at the second character
     for i in range(1, m):
+        # On a mismatch, fall back to the next shorter prefix that could still match
         while j > 0 and pattern[i] != pattern[j]:
             j = fail[j - 1]
 
+        # If the characters match, the prefix-suffix grows by one
         if pattern[i] == pattern[j]:
             j += 1
             fail[i] = j
 
     # Step 2: Scan the text
     n = len(text)
-    j = 0  # index for pattern
+    j = 0  # number of pattern characters matched so far
     occurrences = []
 
+    # Move through the text one character at a time, never going backwards
     for i in range(n):
+        # On a mismatch, use the failure table to shift the pattern instead of restarting
         while j > 0 and text[i] != pattern[j]:
             j = fail[j - 1]
 
+        # If the characters match, move to the next pattern character
         if text[i] == pattern[j]:
             j += 1
 
+        # If the whole pattern matched, record where the match started
         if j == m:
             occurrences.append(i - m + 1)
+
+            # Fall back so overlapping matches can still be found
             j = fail[j - 1]
 
     return occurrences
