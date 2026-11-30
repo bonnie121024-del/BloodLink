@@ -405,7 +405,26 @@ def tour_brute_force(start, stops, dist):
     (do not repeat start at the end). If stops is empty return ([start], 0).
     Target: O(n!) - only for about 9 stops or fewer.
     """
-    raise NotImplementedError("Part 8: tour_brute_force")
+    # Written by Dominic Dionne
+    # With no stops, the tour is just the start
+    if not stops:
+        return [start], 0
+
+    top_order = None
+    top_cost = None
+
+    # Try every possible order of the stops
+    for perm in permutations(stops):
+        # Every tour begins at start
+        order = [start] + list(perm)
+        cost = tour_cost(order, dist)
+
+        # Keep this order if it is the shortest seen so far
+        if top_cost is None or cost < top_cost:
+            top_order = order
+            top_cost = cost
+
+    return top_order, top_cost
 
 
 def tour_heuristic(start, stops, dist):
@@ -417,7 +436,46 @@ def tour_heuristic(start, stops, dist):
        reversal helps
     Return (order, cost) in the same format as tour_brute_force.
     """
-    raise NotImplementedError("Part 8: tour_heuristic")
+    # Written by Dominic Dionne
+    # Step 1: Nearest neighbor
+    order = [start]
+    unvisited = list(stops)
+    current = start
+
+    # Go until all stops are accounted for
+    while unvisited:
+        # Find the closest unvisited stop
+        nearest = unvisited[0]
+        for stop in unvisited:
+            if dist[current][stop] < dist[current][nearest]:
+                nearest = stop
+
+        # Append that stop and mark visited
+        order.append(nearest)
+        unvisited.remove(nearest)
+        current = nearest
+
+    # Step 2: 2-opt improvement
+    top_cost = tour_cost(order, dist)
+    improved = True
+
+    # Repeat until a full pass finds no reversal that helps
+    while improved:
+        improved = False
+
+        # Try reversing every segment order[i..j] (i starts at 1 so start stays first)
+        for i in range(1, len(order) - 1):
+            for j in range(i + 1, len(order)):
+                new_order = order[:i] + order[i:j + 1][::-1] + order[j + 1:]
+                new_cost = tour_cost(new_order, dist)
+
+                # Keep the reversal if it makes the tour shorter
+                if new_cost < top_cost:
+                    order = new_order
+                    top_cost = new_cost
+                    improved = True
+
+    return order, top_cost
 
 
 # =====================================================================
